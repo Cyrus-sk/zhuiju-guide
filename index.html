@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>追剧资源指南</title>
+    <meta name="description" content="人工精选的免费追剧资源导航：在线影视、影视APP、网盘搜索、磁力BT、字幕、TVBox配置、直播源与开源项目，附评分与每日检测状态。" />
+    <style>
+      :root {
+        --bg: #f5f5f2;
+        --surface: #ffffff;
+        --surface-2: #eceae4;
+        --ink: #1a1c1f;
+        --muted: #5d6570;
+        --faint: #8a919b;
+        --line: #e0ded6;
+        --accent: #d92d20;
+        --accent-dark: #b42318;
+        --accent-soft: #fdecea;
+        --green: #12805c;
+        --green-bg: #e2f4ec;
+        --amber: #b54708;
+        --amber-bg: #fdf0e0;
+        --red: #b42318;
+        --red-bg: #fdecea;
+        --gray-bg: #eceae4;
+        --star: #f79009;
+        --shadow: 0 1px 2px rgba(16, 18, 20, .05), 0 8px 24px -12px rgba(16, 18, 20, .18);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1113;
+          --surface: #17191d;
+          --surface-2: #1f2227;
+          --ink: #f2f1ec;
+          --muted: #a6adb8;
+          --faint: #79828e;
+          --line: #2a2e35;
+          --accent: #ff6b5e;
+          --accent-dark: #ff8a7d;
+          --accent-soft: #3a2321;
+          --green: #4ade9e;
+          --green-bg: #14352a;
+          --amber: #ffb224;
+          --amber-bg: #3d2c10;
+          --red: #ff8a7d;
+          --red-bg: #3a2321;
+          --gray-bg: #24272d;
+          --star: #ffb224;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -12px rgba(0,0,0,.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      button, select, input { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 48px 0 8px; }
+      .hero h1 {
+        font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-weight: 400;
+        font-size: clamp(44px, 8vw, 76px);
+        line-height: 1.08;
+        margin: 0 0 10px;
+        letter-spacing: .01em;
+      }
+      .hero h1 .accent { color: var(--accent); }
+      .hero .sub { font-size: clamp(16px, 2.4vw, 19px); color: var(--muted); max-width: 640px; margin: 0 0 22px; }
+      .hero .sub strong { color: var(--ink); }
+      .stats { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
+      .stat b { font-size: 22px; font-weight: 900; display: block; line-height: 1.2; }
+      .stat span { font-size: 13px; color: var(--faint); }
+
+      /* ---------- Sponsor ---------- */
+      .sponsor {
+        margin: 28px 0 8px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .sponsor-head {
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 20px;
+        font-size: 13px; font-weight: 700; letter-spacing: .12em;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      .sponsor-row { display: flex; gap: 18px; padding: 20px; align-items: flex-start; }
+      .sponsor-row + .sponsor-row { border-top: 1px dashed var(--line); }
+      .sponsor-main { flex: 1 1 auto; min-width: 0; }
+      .sponsor-name { font-size: 20px; font-weight: 900; margin: 0 0 4px; }
+      .sponsor-name a { color: var(--ink); text-decoration: none; }
+      .sponsor-name a:hover { color: var(--accent); }
+      .sponsor-desc { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .price-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+      .price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; }
+      .price-list li span { color: var(--muted); }
+      .price-list li .orig { display: block; font-size: 12px; color: var(--faint); text-decoration: line-through; margin-top: 1px; }
+      .price-list li strong { font-size: 15px; white-space: nowrap; color: var(--ink); }
+      .sponsor-side { flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+      .code-chip {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--accent-soft);
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        padding: 8px 8px 8px 14px;
+      }
+      .code-chip .label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+      .code-chip code { font-size: 19px; font-weight: 900; letter-spacing: .06em; color: var(--accent-dark); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 40px; padding: 8px 18px;
+        border-radius: 10px; border: 1px solid transparent;
+        font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+        transition: background .15s ease, transform .15s ease;
+        white-space: nowrap;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #171310; } }
+      .btn-primary:hover { background: var(--accent-dark); }
+      @media (prefers-color-scheme: dark) { .btn-primary:hover { background: var(--accent-dark); color: #171310; } }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--faint); }
+      .btn-small { min-height: 36px; padding: 5px 12px; font-size: 13.5px; border-radius: 8px; }
+      .sponsor-note { padding: 0 20px 16px; margin: 0; font-size: 13px; color: var(--faint); }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 18px 0 12px;
+        margin-top: 20px;
+      }
+      .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .search-box { position: relative; flex: 1 1 260px; }
+      .search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
+      .search-box input {
+        width: 100%; height: 48px;
+        padding: 10px 14px 10px 42px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+        font-size: 16px;
+      }
+      .search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .sort-select {
+        height: 48px; padding: 8px 12px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chip {
+        min-height: 36px; padding: 6px 14px;
+        border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        font-size: 14px; font-weight: 500; cursor: pointer;
+      }
+      .chip .cnt { color: var(--faint); font-size: 12.5px; margin-left: 4px; }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip[aria-pressed="true"] .cnt { color: inherit; opacity: .7; }
+      .chip-status[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chip-status[aria-pressed="true"] { color: #171310; } }
+      .result-line { margin: 14px 2px 0; font-size: 13.5px; color: var(--faint); }
+
+      /* ---------- Sections & cards ---------- */
+      section.cat { padding: 30px 0 6px; scroll-margin-top: 150px; }
+      .cat-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+      .cat-head h2 {
+        font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-weight: 400; font-size: 30px; margin: 0; line-height: 1.2;
+      }
+      .cat-head .cat-count { color: var(--faint); font-size: 14px; }
+      .cat-desc { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; max-width: 720px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 16px 16px 14px;
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .card-top { display: flex; align-items: flex-start; gap: 8px; }
+      .card h3 { font-size: 17px; font-weight: 900; margin: 0; line-height: 1.35; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+      .badge-featured {
+        flex: 0 0 auto; font-size: 11.5px; font-weight: 700;
+        color: var(--accent-dark); background: var(--accent-soft);
+        border-radius: 6px; padding: 2px 7px; margin-top: 2px;
+      }
+      .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+      .dot.ok { background: var(--green); }
+      .dot.warn { background: var(--amber); }
+      .dot.bad { background: var(--red); }
+      .dot.none { background: var(--faint); }
+      .status.ok { color: var(--green); } .status.warn { color: var(--amber); }
+      .status.bad { color: var(--red); } .status.none { color: var(--faint); }
+      .stars { color: var(--star); font-size: 15px; letter-spacing: 2px; line-height: 1; }
+      .stars .off { color: var(--line); }
+      .stars .rating-num { color: var(--muted); font-size: 12.5px; letter-spacing: 0; margin-left: 6px; }
+      .card .summary { margin: 0; font-size: 14px; color: var(--muted); flex: 0 0 auto; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag { font-size: 12px; color: var(--muted); background: var(--gray-bg); border-radius: 6px; padding: 2px 8px; }
+      .scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 2px; }
+      .score-cell { font-size: 11.5px; color: var(--faint); }
+      .score-cell .bar { height: 4px; border-radius: 2px; background: var(--gray-bg); margin-top: 3px; overflow: hidden; }
+      .score-cell .bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+      .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .card-foot .checked { font-size: 12px; color: var(--faint); flex: 1 1 auto; }
+      .risk { font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 2px 7px; }
+      .risk.high { color: var(--red); background: var(--red-bg); }
+      .empty {
+        display: none; text-align: center; padding: 56px 20px;
+        color: var(--muted);
+      }
+      .empty.show { display: block; }
+      .empty b { display: block; font-size: 18px; color: var(--ink); margin-bottom: 6px; }
+
+      /* ---------- Guide sections ---------- */
+      .guide { padding: 44px 0 4px; }
+      .guide h2 {
+        font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-weight: 400; font-size: 32px; margin: 0 0 6px;
+      }
+      .guide .lead { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
+      .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+      .pick {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; box-shadow: var(--shadow);
+      }
+      .pick b { display: block; font-size: 16px; margin-bottom: 4px; }
+      .pick p { margin: 0; font-size: 13.5px; color: var(--muted); }
+      .pick a { font-weight: 700; text-decoration: none; }
+      .pick a:hover { text-decoration: underline; }
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; counter-reset: step; }
+      .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 16px 14px; box-shadow: var(--shadow); position: relative;
+      }
+      .step::before {
+        counter-increment: step; content: counter(step);
+        font-family: "ZCOOL QingKe HuangYou", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 30px; color: var(--accent); line-height: 1; display: block; margin-bottom: 8px;
+      }
+      .step b { display: block; font-size: 16px; margin-bottom: 4px; }
+      .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+      .downsides { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 22px; }
+      .downsides li { font-size: 14.5px; color: var(--muted); padding-left: 20px; position: relative; }
+      .downsides li::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+      .downsides li b { color: var(--ink); }
+      .score-explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+      .score-explain .pick b .stars { font-size: 14px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 13.5px; }
+      footer h2 { font-size: 15px; color: var(--ink); margin: 0 0 8px; }
+      footer p { margin: 0 0 10px; max-width: 820px; }
+      footer .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+      footer .foot-links a { min-height: 32px; display: inline-flex; align-items: center; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px);
+        background: var(--ink); color: var(--bg);
+        padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 500;
+        opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+        z-index: 100; box-shadow: var(--shadow);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (max-width: 640px) {
+        .hero { padding-top: 32px; }
+        .sponsor-row { flex-direction: column; }
+        .sponsor-side { width: 100%; }
+        .code-chip { justify-content: space-between; }
+        .grid { grid-template-columns: 1fr; }
+        section.cat { scroll-margin-top: 190px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1>追剧<span class="accent">资源</span>指南</h1>
+        <p class="sub">人工精选的免费追剧入口清单：<strong>在线影视、影视 APP、网盘搜索、磁力 BT、字幕、TVBox 配置、直播源</strong>，每条都带评分和检测状态，挂了就回来换下一个绿灯的。</p>
+        <div class="stats">
+          <div class="stat"><b id="stat-total">120</b><span>收录资源</span></div>
+          <div class="stat"><b>9</b><span>资源分类</span></div>
+          <div class="stat"><b id="stat-ok">—</b><span>当前可访问</span></div>
+          <div class="stat"><b>2026-11-17</b><span>最近一次自动检测</span></div>
+          <div class="stat"><b>2026-11-16</b><span>资源数据更新</span></div>
+        </div>
+      </header>
+
+      <aside class="sponsor" aria-label="赞助商">
+        <div class="sponsor-head">赞助商 · SPONSORS</div>
+        <div class="sponsor-row">
+          <div class="sponsor-main">
+            <p class="sponsor-name"><a href="https://prodclub.ai/r/3WP476" target="_blank" rel="noopener sponsored">ProdClub</a></p>
+            <p class="sponsor-desc">原号直充到你自己的账号，不换号 / 不共享，支付宝扫码自动开通，服务费 ¥0，正规渠道充值、买多久保多久。以下为用优惠码 3WP476 的客户价（2026-11-17 核对）：</p>
+            <ul class="price-list" aria-label="ProdClub 价格表">
+              <li><span>ChatGPT Plus（1 个月）<span class="orig">原价 ¥168.00</span></span><strong>¥135.88</strong></li>
+              <li><span>ChatGPT Pro 5x（1 个月）<span class="orig">原价 ¥800.00</span></span><strong>¥699</strong></li>
+              <li><span>ChatGPT Pro 20x（1 个月）<span class="orig">原价 ¥1,588.00</span></span><strong>¥1,199</strong></li>
+              <li><span>ChatGPT Pro 50x（1 个月）<span class="orig">原价 ¥4,300.00</span></span><strong>¥3,499</strong></li>
+              <li><span>ChatGPT / Codex 长效接码（21 天 · 美国）<span class="orig">原价 ¥35.00</span></span><strong>¥12</strong></li>
+            </ul>
+          </div>
+          <div class="sponsor-side">
+            <div class="code-chip">
+              <span class="label">优惠码</span>
+              <code>3WP476</code>
+              <button class="btn btn-ghost btn-small" type="button" data-copy="3WP476">复制</button>
+            </div>
+            <a class="btn btn-primary" href="https://prodclub.ai/r/3WP476" target="_blank" rel="noopener sponsored">点击充值</a>
+          </div>
+        </div>
+        <div class="sponsor-row">
+          <div class="sponsor-main">
+            <p class="sponsor-name"><a href="https://htx.haotianxia666.cn/home/4a23c334a902ca6b" target="_blank" rel="noopener sponsored">流量卡</a></p>
+            <p class="sponsor-desc"><strong>月租 29 元 = 200G 流量</strong>｜官方授权渠道、四大运营商可选、运营商快递发货、快递员指导激活。</p>
+          </div>
+          <div class="sponsor-side">
+            <a class="btn btn-ghost" href="https://htx.haotianxia666.cn/home/4a23c334a902ca6b" target="_blank" rel="noopener sponsored">点击办理低价流量卡</a>
+          </div>
+        </div>
+        <p class="sponsor-note">商业广告用于支持项目运营，与影视资源推荐、评分和收录无关。</p>
+      </aside>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="search" type="search" placeholder="搜资源名、简介或标签，如：4K、动漫、体育…" aria-label="搜索资源" />
+          </div>
+          <select id="sort" class="sort-select" aria-label="排序方式">
+            <option value="rating">按推荐指数</option>
+            <option value="checked">按最近检测</option>
+            <option value="name">按名称</option>
+          </select>
+        </div>
+        <div class="chips" id="cat-chips" role="group" aria-label="按分类筛选"></div>
+        <div class="chips" id="status-chips" role="group" aria-label="按状态筛选">
+          <button class="chip chip-status" type="button" data-status="all" aria-pressed="true">全部状态</button>
+          <button class="chip chip-status" type="button" data-status="reachable" aria-pressed="false">可访问</button>
+          <button class="chip chip-status" type="button" data-status="restricted" aria-pressed="false">访问受限</button>
+          <button class="chip chip-status" type="button" data-status="unreachable" aria-pressed="false">无法访问</button>
+          <button class="chip chip-status" type="button" data-status="none" aria-pressed="false">未检测</button>
+        </div>
+        <p class="result-line" id="result-line" aria-live="polite"></p>
+      </div>
+
+      <main id="catalog"></main>
+      <div class="empty" id="empty">
+        <b>没有匹配的资源</b>
+        换个关键词，或清掉状态筛选再试试。
+      </div>
+
+      <section class="guide" id="quick-pick">
+        <h2>怎么快速选择</h2>
+        <p class="lead">先按用途定位分类，再看推荐指数、检测状态和检测时间，比一条条乱点省事得多。</p>
+        <div class="pick-grid">
+          <div class="pick"><b>直接在线看</b><p>临时追剧、确认片源先看 <a href="#cat-online_video">在线影视</a>，注意广告、跳转和版权风险。</p></div>
+          <div class="pick"><b>手机 / 电视装应用</b><p>看 <a href="#cat-video_app">影视 APP</a> 合集，注意安装来源和权限安全，别装来路不明的包。</p></div>
+          <div class="pick"><b>存下来慢慢看</b><p>用 <a href="#cat-cloud_search">网盘资源搜索</a> 找合集存进网盘，注意分享有效期和诱导下载。</p></div>
+          <div class="pick"><b>下高清原盘</b><p><a href="#cat-magnet_search">磁力 &amp; BT</a> 找 4K / 蓝光资源，注意版权、链接真实性和隐私。</p></div>
+          <div class="pick"><b>搭电视端</b><p>先装 <a href="#cat-player">TVBox / 影视仓空壳</a>，再导入 <a href="#cat-tvbox_config">配置地址</a>，直播另加 <a href="#cat-subscription">直播源</a>。步骤见下方。</p></div>
+          <div class="pick"><b>自己折腾工具</b><p><a href="#cat-open_source">开源项目</a> 里有 Kazumi、FongMi、MoonTV 这类可自建的工具，注意维护门槛。</p></div>
+        </div>
+      </section>
+
+      <section class="guide" id="tv-guide">
+        <h2>电视端怎么搭</h2>
+        <p class="lead">核心就两步：装一个不带片源的空壳 App，再给它填一个接口地址。不用写代码。</p>
+        <div class="steps">
+          <div class="step"><b>准备设备</b><p>安卓电视、电视盒子或安卓投影，在设置里打开「允许安装未知来源」，用 U 盘拷 APK 或自带浏览器下载安装。</p></div>
+          <div class="step"><b>装空壳 App</b><p>从下方「TVBox / 影视仓空壳」分类里挑一个，如影视仓、FongMi 蜂蜜、OK影视——它们本身不带片源，只是播放器。</p></div>
+          <div class="step"><b>导入配置地址</b><p>打开 App 设置找到「配置地址」，把「TVBox / 影视仓配置地址」分类里的接口地址复制粘贴进去，首页就会出现分类和片源。</p></div>
+          <div class="step"><b>加直播（可选）</b><p>看电视直播是单独一步：把「IPTV 直播源」里的地址导入播放器，才能看频道。</p></div>
+        </div>
+        <ul class="downsides">
+          <li><b>不稳定，要常维护：</b>接口和直播源都是第三方维护的，说挂就挂，换源、重配是常态。</li>
+          <li><b>安全风险最大：</b>APK 和配置都不经应用商店审核，配置本质是别人写的 JSON，可能塞广告、跳转甚至恶意代码。</li>
+          <li><b>版权风险自担：</b>聚合源里很多片源没有授权，家里老人小孩点到不合适的内容也拦不住。</li>
+          <li><b>体验一般：</b>画质时好时坏、可能卡顿、字幕音轨不可选，没有正规会员的续看同步，广告弹窗也不少。</li>
+          <li><b>部分源需特殊网络：</b>标注需梯子的源国内直连打不开；直播源还容易延迟、缺频道。</li>
+          <li><b>没有售后：</b>挂了、卡了、没片了没人负责，只能自己换源。适合当备用折腾，主力追剧还是正规 TV 会员更省心。</li>
+        </ul>
+      </section>
+
+      <section class="guide" id="scoring">
+        <h2>评分怎么看</h2>
+        <p class="lead">推荐指数由「多、快、净、稳」四项体验评分平均后四舍五入，1 至 5 颗星。状态点来自每日自动检测：只代表检测当时主页能不能打开，不代表片全不全、能不能播。</p>
+        <div class="score-explain">
+          <div class="pick"><b>多</b><p>资源数量多不多，类型覆盖广不广，更新及时不及时。</p></div>
+          <div class="pick"><b>快</b><p>页面打开、搜索响应与播放入口加载快不快。</p></div>
+          <div class="pick"><b>净</b><p>广告、弹窗、跳转和诱导下载少不少，越高越干净。</p></div>
+          <div class="pick"><b>稳</b><p>能否长期访问，域名与服务是否稳定。</p></div>
+        </div>
+      </section>
+
+      <footer>
+        <h2>免责声明</h2>
+        <p>本站仅提供资源索引、体验记录与风险提示，不托管影视文件、破解软件、账号或单部影视作品链接，不对第三方网站的合法性、可用性或安全性作保证。访问第三方网站前，请遵守所在地法律、内容许可和服务条款，并自行判断风险。检测状态为 2026-11-17 的快照，这类站点域名更换频繁，今天绿灯明天也可能失效。</p>
+        <p>本站基于开源项目 <a href="https://github.com/laoma528/awesome-zhuiju-free" target="_blank" rel="noopener">laoma528 / awesome-zhuiju-free</a> 改编，依 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY 4.0</a> 协议发布：保留原作者署名，赞助商信息已替换为本站站长的邀请码。如果你是权利人，认为某条收录不当，可通过原项目的权利人请求通道联系处理。</p>
+        <div class="foot-links">
+          <a href="https://github.com/laoma528/awesome-zhuiju-free" target="_blank" rel="noopener">原项目 GitHub</a>
+          <a href="https://github.com/laoma528/awesome-zhuiju-free/issues/new?template=resource.yml" target="_blank" rel="noopener">提交资源</a>
+          <a href="https://github.com/laoma528/awesome-zhuiju-free/issues/new?template=broken-link.yml" target="_blank" rel="noopener">报告失效</a>
+          <a href="https://prodclub.ai/r/3WP476" target="_blank" rel="noopener sponsored">ProdClub 代充（优惠码 3WP476）</a>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      var DATA = [{"n":"看看鸭","u":"https://www.kankanya.me/","c":"online_video","s":"高清无广告新站","t":["在线影视"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-23","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"No影视","u":"https://novipnoad.org/","c":"online_video","s":"海外影视剧资源聚合站（需梯子）","t":["在线影视","海外剧","中文"],"sc":[4,4,4,4],"st":"restricted","ck":"2026-07-10","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"注视影视","u":"https://gaze.red/","c":"online_video","s":"国内海外影视剧资源（需梯子）","t":["在线影视","国内剧","海外剧","需梯子"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-06-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"搜TV啦","u":"https://www.sotvla.cc/","c":"online_video","s":"国内海外高清影视剧资源","t":["在线影视","高清影视","国内剧","海外剧"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-06-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"白嫖者联盟","u":"https://www.tdgo.shop","c":"online_video","s":"热门热播剧，无广告速度快（需梯子）","t":["在线影视","热播剧","无广告"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"蛋蛋魔法","u":"https://ddmf.net","c":"online_video","s":"国内外热播剧，有福利伦理片（需梯子）","t":["在线影视","热播剧","中文"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"APP影院","u":"https://www.appmovie.art","c":"online_video","s":"国内外热播剧，纯净无广告","t":["在线影视","热播剧","无广告"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"爱电影","u":"https://kuhh4jo.com","c":"online_video","s":"最新热门电影/电视剧（需梯子）","t":["在线影视","电影","电视剧"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"937影视","u":"https://www.937tv.vip","c":"online_video","s":"看全网影视剧（需梯子）","t":["在线影视","影视剧","中文"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-06-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"爱壹帆","u":"https://iyf.tv","c":"online_video","s":"海外华人影视站（需梯子/有VIP限制）","t":["在线影视","海外华人","需梯子"],"sc":[4,4,4,4],"st":"restricted","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"厂长资源","u":"https://www.czzymovie.com","c":"online_video","s":"高清、秒播不卡顿，有广告","t":["在线影视","高清影视","有广告"],"sc":[3,3,3,3],"st":"reachable","ck":"2026-06-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"LIBVIO","u":"https://libviobd.com","c":"online_video","s":"海外影视的老牌网站，发布页www.libvio.app","t":["在线影视","海外影视","发布页"],"sc":[4,4,4,4],"st":"restricted","ck":"2026-06-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"Auete影视","u":"https://www.aeete.com","c":"online_video","s":"蓝光超清精品影视，发布页auete.pro","t":["在线影视","高清影视","发布页"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"电影人生","u":"https://dyrs.tv","c":"online_video","s":"高清电影在线观看","t":["在线影视","电影","高清影视"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"奈飞工厂","u":"https://www.netflixgc.com","c":"online_video","s":"最新美剧，无广告（需梯子）","t":["在线影视","美剧","无广告"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"奈菲影视","u":"https://www.nfyingshi.com","c":"online_video","s":"热门美剧（需梯子/有VIP限制）","t":["在线影视","美剧","无广告"],"sc":[3,3,3,3],"st":"reachable","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"PPnix","u":"https://www.ppnix.com/cn/","c":"online_video","s":"在线观看电影电视剧","t":["在线影视","电影","电视剧"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-01","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"独播库","u":"https://www.dbku.tv","c":"online_video","s":"页面无广告，纯净","t":["在线影视","纯净","无广告"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"布布追剧","u":"https://bubuzhuiju.com","c":"online_video","s":"速度快，有广告能接受","t":["在线影视","追剧","有广告"],"sc":[4,4,4,4],"st":"unreachable","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"影猫仓库","u":"https://www.ymck.pro","c":"online_video","s":"热门影视剧，有广告能接受","t":["在线影视","热门影视","有广告"],"sc":[4,4,4,4],"st":"restricted","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"爱看机器人","u":"https://www1.aikanbot.com","c":"online_video","s":"热门电影电视剧（有跳转广告）","t":["在线影视","电影","电视剧","有广告","跳转广告"],"sc":[3,3,3,3],"st":"reachable","ck":"2026-08-09","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"91毒舌","u":"https://www.duse0.com/","c":"online_video","s":"最新Netflix新剧、4K高清（可访问）","t":["在线影视","Netflix","4K","高清影视"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"好好看","u":"https://www.hhkan2.com/","c":"online_video","s":"4K高清Netflix新剧（可访问需梯子）","t":["在线影视","Netflix","4K","高清影视"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"Animeko","u":"https://animeko.org/downloads/","c":"video_app","s":"在线弹幕追番平台","t":["影视APP","动漫","追番","弹幕","Android","Windows","macOS","Linux","iOS"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-10","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"Kazumi","u":"https://kazumi.app/download","c":"video_app","s":"免费无广告/在线番剧","t":["影视APP","动漫","番剧","无广告","Android","iOS","Windows","macOS","HarmonyOS"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-11","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"SeleneTV","u":"https://b.zhuiju.me/p/4","c":"video_app","s":"跨平台 MoonTV 客户端","t":["影视APP","MoonTV","Helios","客户端","Android","iOS","macOS","Windows"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-12","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"苹果iOS影视APP","u":"https://b.zhuiju.me/p/23","c":"video_app","s":"苹果iOS可用APP合集","t":["影视APP","iOS","追剧","应用合集"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-09-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"安卓Android影视APP","u":"https://b.zhuiju.me/p/27","c":"video_app","s":"安卓影视APP下载合集","t":["影视APP","Android","安卓","追剧","应用合集"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-11-01","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"字幕库","u":"https://zimuku.org","c":"subtitles","s":"字幕下载","t":["字幕","字幕下载","中文"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-06-19","f":1,"login":0,"cr":"medium","sf":"medium"},{"n":"射手网(伪)","u":"https://assrt.net","c":"subtitles","s":"字幕下载","t":["字幕","字幕下载","中文"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-19","f":1,"login":0,"cr":"medium","sf":"medium"},{"n":"SubHD","u":"https://subhd.tv","c":"subtitles","s":"分享下载字幕平台","t":["字幕","字幕下载","分享平台"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-06-19","f":1,"login":0,"cr":"medium","sf":"medium"},{"n":"Kodi","u":"https://kodi.tv/","c":"player","s":"开源、跨平台家庭媒体中心","t":["开源","播放器","跨平台"],"sc":[4.5,4,5,4.8],"st":"restricted","ck":"2026-06-06","f":1,"login":0,"cr":"low","sf":"low"},{"n":"IPTV-org","u":"https://github.com/iptv-org/iptv","c":"subscription","s":"社区维护的公开 IPTV 频道集合","t":["IPTV","开源","订阅源"],"sc":[4.5,3.5,5,4],"st":null,"ck":"2026-06-06","f":0,"login":0,"cr":"medium","sf":"medium"},{"n":"VMA","u":"https://pan.vma.cc/down.php/f83b92a24d61858666f13c5db938a292.txt","c":"subscription","s":"IPTV 直播源地址","t":["IPTV","直播源"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-17","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"饭太硬","u":"http://www.饭太硬.cc/tv","c":"subscription","s":"IPTV 直播源地址","t":["IPTV","直播源"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-17","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"肥猫","u":"http://肥猫.net/tv","c":"subscription","s":"IPTV 直播源地址","t":["IPTV","直播源"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-10-17","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"饭太硬","u":"http://www.饭太硬.net/tv","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"肥猫","u":"http://肥猫.net/","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"老刘备","u":"https://raw.liucn.cc/box/m.json","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"小马","u":"https://szyyds.cn/tv/x.json","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"摸鱼儿","u":"http://www.y456y.com","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"王二小","u":"http://new.王二小放牛娃.top","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"小盒子4K","u":"http://xhztv.top/4k.json","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"创享影视","u":"https://ys.cxkjg.cn/api/provide/tvbox","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-17","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"影仓","u":"http://124.71.19.220/c/1","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-10-17","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"伦理接口","u":"http://47.96.82.41:5188/rose/18/xgg.json","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-10-17","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"小盒子单仓","u":"http://xhztv.top/xhz","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"嗷呜","u":"http://itv666.cc/aowu/config.webp","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"unreachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"无名","u":"https://6800.kstore.vip/fish.json","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"小盒子多仓","u":"http://xhztv.top/dc","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"拾光多仓","u":"http://xmbjm.fh4u.org/dc.txt","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"挺好分享多仓","u":"http://ztha.top/TVBox/GYCK.json","c":"tvbox_config","s":"影视仓配置地址","t":["影视仓","配置地址","TVBox"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"小盒子","u":"https://www.xhztv.pro/","c":"tvbox_config","s":"专业 TV 工具箱，免费好用","t":["影视仓","TV工具箱","收集页"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"BD影视聚合","u":"https://www.juhebd.com/","c":"magnet_search","s":"最新高清电影电视剧下载","t":["磁力","BT","电影","电视剧","高清"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"爱努努","u":"https://video.ainunu.com/","c":"magnet_search","s":"绿色影视下载","t":["磁力","BT","影视下载"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"BD电影首发","u":"https://www.bdflixs.com/","c":"magnet_search","s":"4K蓝光高清电影更新","t":["磁力","BT","电影","4K","蓝光"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"找电影时光","u":"https://www.ldysg.win/","c":"magnet_search","s":"影视高清晰无水印下载","t":["磁力","BT","影视下载","高清","无水印"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"美剧粉","u":"https://www.mjf2020.com","c":"magnet_search","s":"全部高清无广告","t":["磁力","BT","美剧","高清"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"磁力熊","u":"https://www.cilixiong.org","c":"magnet_search","s":"无删减、无广告","t":["磁力","BT","高清"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"磁力狗","u":"https://ciligou.net","c":"magnet_search","s":"干净好用的磁力资源搜索","t":["磁力","BT","资源搜索"],"sc":[3,3,3,3],"st":"reachable","ck":"2026-08-02","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"磁力帝","u":"https://www.cld123.com","c":"magnet_search","s":"地址发布页cldi.top","t":["磁力","BT","发布页"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-08-02","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"BT影视","u":"https://www.btbtla.com","c":"magnet_search","s":"4k高清电影BT下载","t":["磁力","BT","4K","电影"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-04","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"POMO","u":"https://pomo.mom/","c":"magnet_search","s":"4K原盘免费下载","t":["磁力","BT","4K","原盘"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"电影港网","u":"https://www.dyg22.com","c":"magnet_search","s":"无水印4K高清BT种子资源","t":["磁力","BT","4K","电影"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"BT世界网","u":"https://www.btsj6.com","c":"magnet_search","s":"高清电影美剧BT种子迅雷下载","t":["磁力","BT","电影","美剧"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"高清MP4","u":"https://www.mp4ba.vip","c":"magnet_search","s":"免费1080电影4K电影","t":["磁力","BT","1080P","4K"],"sc":[4,4,4,4],"st":"restricted","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"高清族","u":"https://hdzu.org","c":"magnet_search","s":"1080P电影下载,4K电影下载","t":["磁力","BT","1080P","4K"],"sc":[3,3,3,3],"st":"restricted","ck":"2026-07-12","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"PanSou","u":"https://pansou.de","c":"cloud_search","s":"纯净的夸克网盘资源搜索引擎","t":["网盘搜索","夸克网盘","中文"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-06","f":1,"login":0,"cr":"medium","sf":"medium"},{"n":"KK网盘搜","u":"https://kkso.net","c":"cloud_search","s":"夸克百度网盘搜索","t":["网盘搜索","夸克网盘","百度网盘","中文"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"追剧吧","u":"https://www.zhuiju.us/","c":"cloud_search","s":"国内外热门影视网盘资源搜索","t":["网盘搜索","影视资源","中文"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"谷哥搜","u":"https://gugeso.com/","c":"cloud_search","s":"支持9种网盘的综合搜索站","t":["网盘搜索","多网盘","中文"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-06-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"MoonTVPlus","u":"https://github.com/mtvpls/MoonTVPlus","c":"open_source","s":"MoonTV 增强版影视聚合播放器","t":["开源项目","影视聚合","播放器"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"zyfun","u":"https://github.com/Hiram-Wong/zyfun","c":"open_source","s":"跨平台桌面端视频资源播放器","t":["开源项目","视频播放器","跨平台"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"iptv-api","u":"https://github.com/Guovin/iptv-api","c":"open_source","s":"IPTV 直播源自动采集筛选更新平台","t":["开源项目","IPTV","直播源"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"iptv","u":"https://github.com/iptv-org/iptv","c":"open_source","s":"全球公开 IPTV 频道集合","t":["开源项目","IPTV","直播源"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"pansou","u":"https://github.com/fish2018/pansou","c":"open_source","s":"高性能网盘资源搜索 API 服务","t":["开源项目","网盘搜索","API"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"CloudSaver","u":"https://github.com/jiangrui1994/CloudSaver","c":"open_source","s":"网盘资源搜索与转存工具","t":["开源项目","网盘搜索","转存"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"quark-auto-save","u":"https://github.com/Cp0204/quark-auto-save","c":"open_source","s":"夸克网盘自动签到转存整理工具","t":["开源项目","夸克网盘","自动转存"],"sc":[5,5,5,5],"st":null,"ck":"2026-06-19","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"Animeko","u":"https://github.com/open-ani/animeko","c":"open_source","s":"一站式弹幕追番平台","t":["开源项目","追番","弹幕"],"sc":[5,5,5,5],"st":null,"ck":"2026-07-10","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"Kazumi","u":"https://github.com/Predidit/Kazumi","c":"open_source","s":"免费无广告的番剧采集与在线观看","t":["开源项目","番剧","在线观看","无广告"],"sc":[5,5,5,5],"st":null,"ck":"2026-07-11","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"SeleneTV","u":"https://github.com/MoonTechLab/Selene","c":"open_source","s":"MoonTV v100/Helios 后端客户端","t":["开源项目","MoonTV","Helios","客户端"],"sc":[5,5,5,5],"st":null,"ck":"2026-07-12","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"WebHomeTV","u":"https://github.com/fish2018/webhtv","c":"open_source","s":"基于 FongMi/CatVod 二开的 Android 影音应用","t":["开源项目","Android","FongMi","CatVod","影音应用"],"sc":[5,5,5,5],"st":null,"ck":"2026-07-18","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"WebHomeTV2","u":"https://github.com/Silent1566/webhtv","c":"open_source","s":"基于 WebHomeTV 二开，支持 TMDB 海报","t":["开源项目","Android","WebHomeTV","TMDB","影音应用"],"sc":[5,5,5,5],"st":null,"ck":"2026-07-18","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"FongMi 影视","u":"https://tv.xn--yhqu5zs87a.top/","c":"player","s":"tvbox二开/带视频源，手机端/平板端已测试","t":["TVBox"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-10","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"羊壳 PeekPro","u":"https://b.zhuiju.me/p/19","c":"player","s":"基于 FongMi 二开，优化主题、弹幕等","t":["TVBox","影视仓","FongMi","Android TV"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-01","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"WebHomeTV","u":"https://b.zhuiju.me/p/18","c":"player","s":"基于 FongMi / CatVod 二次开发，增强8项","t":["TVBox","影视仓","FongMi","CatVod","Android TV"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-01","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"OK影视","u":"https://b.zhuiju.me/p/17","c":"player","s":"OK影视版 = FongMi蜂蜜版 + 各种新功能","t":["TVBox","影视仓","FongMi","Android TV"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-01","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"FongMi 蜂蜜","u":"https://b.zhuiju.me/p/16","c":"player","s":"基于 CatVod 二开 ，支持Android TV和手机","t":["TVBox","影视仓","FongMi","CatVod","Android TV","Android"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-01","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"影视仓","u":"https://b.zhuiju.me/p/15","c":"player","s":"基于 TVBox 二次开发，魔改里知名度最高","t":["TVBox","影视仓","Android TV"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-01","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"SeedHub","u":"https://sidhub.cc/","c":"magnet_search","s":"影视&动漫分享，页面纯净、无广告","t":["磁力与 BT"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"ACG.RIP","u":"https://acg.rip/","c":"magnet_search","s":"磁力为主的动漫、OST发布，无广","t":["磁力与 BT"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-07-19","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"sky-tv","u":"https://github.com/sky22333/sky-tv","c":"open_source","s":"现代化跨平台视频播放器空壳应用","t":["开源项目"],"sc":[4,4,4,4],"st":null,"ck":"2026-07-27","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"FongMi TV","u":"https://github.com/FongMi/TV","c":"open_source","s":"基于 CatVod 的开源 Android 影音应用","t":["开源项目","Android","FongMi","CatVod","影音应用"],"sc":[5,5,5,5],"st":null,"ck":"2026-08-01","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"4k影视","u":"https://www.4kvm.cc/","c":"online_video","s":"有广告能接受（需梯子/VIP限制）","t":["在线影视","有广告","需梯子","VIP限制"],"sc":[3,3,3,3],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"饭搭子影视","u":"https://fdzys.com","c":"online_video","s":"最新热门电影电视剧动漫综艺","t":["在线影视","电影","电视剧","动漫","综艺"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-08","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"SA视频","u":"https://www.lsjys11.com/","c":"online_video","s":"最新电影电视剧动漫综艺（可访问）","t":["在线影视","电影","电视剧","动漫","综艺"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-08","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"奈飞工厂","u":"https://naifei.fyi/","c":"online_video","s":"国区可访问，资源无广","t":["在线影视"],"sc":[4,4,4,4],"st":"unreachable","ck":"2026-08-05","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"剧OK","u":"https://juok3.top/","c":"online_video","s":"最新电视剧、最新电影","t":["在线影视","电影","电视剧"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"宅男影视","u":"https://zndy.top/","c":"online_video","s":"想看就看","t":["在线影视"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"剧踪影院","u":"https://www.juzong01.me/","c":"online_video","s":"海内外 SVIP 超前更新","t":["在线影视","海内外影视","SVIP"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"简云影视","u":"https://jianyunys.com/","c":"online_video","s":"纯净无广告/1080P高清秒播","t":["在线影视","无广告","1080P","秒播"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"片库","u":"https://4k01.pianku.online/","c":"online_video","s":"纯净无广告/1080P高清秒播","t":["在线影视","无广告","1080P","秒播"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"66 大片网","u":"https://www.77dpw.vip/","c":"online_video","s":"免费电影在线观看","t":["在线影视","电影","免费"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"嘀嗒影视","u":"https://www.didahd.xyz/","c":"online_video","s":"高分电影聚集地，超清秒播","t":["在线影视","电影","超清","秒播"],"sc":[5,5,5,5],"st":"restricted","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"追影","u":"https://zhuiying3.cc/","c":"online_video","s":"蓝光高清、无广告免费在线秒播","t":["在线影视","蓝光","高清","无广告","秒播"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"歪比巴卜","u":"https://wbbb1.com/","c":"online_video","s":"高清视频免费在线观看（可访问）","t":["在线影视","高清","免费"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"开心影院","u":"https://www.kxyy1.cc/","c":"online_video","s":"最新电影热播电视剧","t":["在线影视","电影","电视剧"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"豆花电影网","u":"https://dhvideo.cc/","c":"online_video","s":"最新免费电影_在线观看","t":["在线影视","电影","免费"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-08-29","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"Bangumi","u":"https://github.com/czy0729/Bangumi","c":"open_source","s":"专门做 ACG 的类豆瓣追番客户端","t":["开源项目","ACG","追番","Android","iOS","React Native"],"sc":[5,5,5,5],"st":null,"ck":"2026-08-29","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"ZIP0","u":"https://zip0.com/?r=KBDIG8","c":"online_video","s":"在线影视搜索与播放","t":["在线影视","搜索","在线播放"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-09-06","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"爱盼","u":"https://www.aipan.me/","c":"online_video","s":"4K影视资源聚合站","t":["在线影视"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-09-05","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"可可影视","u":"https://www.kkys14.com/","c":"online_video","s":"最新Netflix新剧（可访问）","t":["在线影视"],"sc":[5,5,5,5],"st":"unreachable","ck":"2026-09-13","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"樱之空","u":"https://skr.skr1.cc:666/","c":"online_video","s":"国内外各种动漫都比较齐全","t":["在线影视"],"sc":[4,4,4,4],"st":"restricted","ck":"2026-07-18","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"洛雪TV","u":"https://tv.lxyy.club/","c":"online_video","s":"4K无广告（@anyongki贡献）","t":["在线影视"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-03","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"IPTV神器Pro","u":"https://iptv.cqshushu.com/","c":"subscription","s":"免费IPTV直播源（@goodsand贡献）","t":["IPTV 订阅源"],"sc":[5,5,5,5],"st":null,"ck":"2026-10-10","f":0,"login":0,"cr":"high","sf":"medium"},{"n":"西瓜影视","u":"https://www.kanmovie.com/","c":"online_video","s":"没有搜不到的资源（@miaodongsu7贡献）","t":["在线影视"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-10","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"创享影视","u":"https://ys.cxkjg.cn/","c":"online_video","s":"无广告三网高峰秒播（@zxaay贡献）","t":["在线影视"],"sc":[5,5,5,5],"st":"reachable","ck":"2026-10-10","f":1,"login":0,"cr":"high","sf":"medium"},{"n":"nTv 直播软件","u":"https://github.com/buhanzhe/NativeWasmTv","c":"open_source","s":"横屏直播播放器","t":["开源项目"],"sc":[4,4,4,4],"st":null,"ck":"2026-10-23","f":1,"login":0,"cr":"unknown","sf":"medium"},{"n":"修狗TV","u":"https://github.com/qfw66/xiugou-tv","c":"open_source","s":"兼容 TVBox 配置的 Windows 影视播放器","t":["开源项目","Windows","TVBox"],"sc":[3,3,3,3],"st":null,"ck":"2026-10-31","f":1,"login":0,"cr":"unknown","sf":"unknown"},{"n":"影夕视频","u":"https://yingxivod.com/","c":"online_video","s":"高清免费在线影视，每日更新","t":["在线影视"],"sc":[4,4,4,4],"st":"reachable","ck":"2026-11-04","f":1,"login":0,"cr":"high","sf":"medium"}];
+      var CATS = [
+        ["online_video", "在线影视", "网页打开就能看，临时追剧最方便；优先挑绿灯、高分的，避开弹窗多的。"],
+        ["video_app", "影视 APP", "手机、平板、电视端安装的应用合集，认准来源再装。"],
+        ["cloud_search", "网盘资源搜索", "搜夸克、百度等网盘分享，适合找合集、存下来慢慢看。"],
+        ["magnet_search", "磁力 & BT", "磁力与 BT 下载站，找 4K、蓝光和高清原盘走这里。"],
+        ["subtitles", "字幕资源", "外语片、冷门片的字幕站，下片之前先把字幕备好。"],
+        ["player", "TVBox / 影视仓空壳", "本身不带片源的播放器壳子，搭电视端的第一步。"],
+        ["tvbox_config", "TVBox / 影视仓配置地址", "给空壳 App 填的接口地址，复制后粘贴到 App 的配置里。"],
+        ["subscription", "IPTV 直播源", "电视直播频道源地址，导入播放器后看直播。"],
+        ["open_source", "开源项目", "可自建、可二次开发的影视工具，适合愿意折腾的人。"]
+      ];
+      var STATUS = {
+        reachable:   { cls: "ok",   label: "可访问" },
+        restricted:  { cls: "warn", label: "访问受限" },
+        unreachable: { cls: "bad",  label: "无法访问" },
+        none:        { cls: "none", label: "未检测" }
+      };
+      var state = { q: "", cat: "all", status: "all", sort: "rating" };
+
+      function rating(r) {
+        var v = r.sc.filter(function (x) { return typeof x === "number"; });
+        if (!v.length) return 0;
+        return Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length);
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function starsHTML(n) {
+        var s = "";
+        for (var i = 1; i <= 5; i++) s += i <= n ? "★" : '<span class="off">★</span>';
+        return '<span class="stars" aria-label="推荐指数 ' + n + ' 星">' + s + '<span class="rating-num">' + n + '.0</span></span>';
+      }
+      function cardHTML(r) {
+        var st = STATUS[r.st || "none"];
+        var dims = ["多", "快", "净", "稳"];
+        var scores = r.sc.map(function (v, i) {
+          var val = typeof v === "number" ? v : 0;
+          return '<div class="score-cell">' + dims[i] + " " + (typeof v === "number" ? v : "–") +
+            '<div class="bar"><i style="width:' + val * 20 + '%"></i></div></div>';
+        }).join("");
+        var tags = r.t.slice(0, 4).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+        var risk = "";
+        if (r.cr === "high") risk += '<span class="risk high">版权风险高</span>';
+        if (r.sf === "high") risk += '<span class="risk high">安全风险高</span>';
+        var copyBtn = r.c === "tvbox_config"
+          ? '<button class="btn btn-ghost btn-small" type="button" data-copy="' + esc(r.u) + '">复制地址</button>' : "";
+        return '<article class="card">' +
+          '<div class="card-top"><h3>' + esc(r.n) + "</h3>" + (r.f ? '<span class="badge-featured">精选</span>' : "") + "</div>" +
+          '<span class="status ' + st.cls + '"><span class="dot ' + st.cls + '"></span>' + st.label + "</span>" +
+          starsHTML(rating(r)) +
+          (r.s ? '<p class="summary">' + esc(r.s) + "</p>" : "") +
+          (tags ? '<div class="tags">' + tags + "</div>" : "") +
+          '<div class="scores">' + scores + "</div>" +
+          '<div class="card-foot">' +
+            '<span class="checked">' + (r.ck ? "检测 " + esc(r.ck) : "") + (r.login ? " · 需登录" : "") + "</span>" +
+            risk + copyBtn +
+            '<a class="btn btn-primary btn-small" href="' + esc(r.u) + '" target="_blank" rel="noopener nofollow">打开</a>' +
+          "</div></article>";
+      }
+      function matches(r) {
+        if (state.cat !== "all" && r.c !== state.cat) return false;
+        if (state.status !== "all" && (r.st || "none") !== state.status) return false;
+        if (state.q) {
+          var hay = (r.n + " " + r.s + " " + r.t.join(" ")).toLowerCase();
+          if (hay.indexOf(state.q) === -1) return false;
+        }
+        return true;
+      }
+      function sortList(list) {
+        var arr = list.slice();
+        if (state.sort === "rating") arr.sort(function (a, b) { return rating(b) - rating(a) || (b.f - a.f); });
+        else if (state.sort === "checked") arr.sort(function (a, b) { return String(b.ck).localeCompare(String(a.ck)); });
+        else if (state.sort === "name") arr.sort(function (a, b) { return a.n.localeCompare(b.n, "zh"); });
+        return arr;
+      }
+      function render() {
+        var main = document.getElementById("catalog");
+        var total = 0;
+        var html = "";
+        CATS.forEach(function (c) {
+          var items = sortList(DATA.filter(function (r) { return r.c === c[0] && matches(r); }));
+          if (!items.length) return;
+          total += items.length;
+          html += '<section class="cat" id="cat-' + c[0] + '"><div class="cat-head"><h2>' + c[1] +
+            '</h2><span class="cat-count">' + items.length + ' 条</span></div><p class="cat-desc">' + c[2] +
+            '</p><div class="grid">' + items.map(cardHTML).join("") + "</div></section>";
+        });
+        main.innerHTML = html;
+        document.getElementById("empty").classList.toggle("show", total === 0);
+        document.getElementById("result-line").textContent =
+          "共 " + total + " 条资源" + (state.q ? " · 搜索「" + state.q + "」" : "") + " · 状态为 2026-11-17 检测快照";
+      }
+      function buildChips() {
+        var box = document.getElementById("cat-chips");
+        var counts = {};
+        DATA.forEach(function (r) { counts[r.c] = (counts[r.c] || 0) + 1; });
+        var html = '<button class="chip" type="button" data-cat="all" aria-pressed="true">全部<span class="cnt">' + DATA.length + "</span></button>";
+        CATS.forEach(function (c) {
+          html += '<button class="chip" type="button" data-cat="' + c[0] + '" aria-pressed="false">' + c[1] +
+            '<span class="cnt">' + (counts[c[0]] || 0) + "</span></button>";
+        });
+        box.innerHTML = html;
+        box.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-cat]");
+          if (!b) return;
+          state.cat = b.getAttribute("data-cat");
+          box.querySelectorAll(".chip").forEach(function (ch) {
+            ch.setAttribute("aria-pressed", ch === b ? "true" : "false");
+          });
+          render();
+        });
+      }
+      document.getElementById("status-chips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-status]");
+        if (!b) return;
+        state.status = b.getAttribute("data-status");
+        this.querySelectorAll(".chip").forEach(function (ch) {
+          ch.setAttribute("aria-pressed", ch === b ? "true" : "false");
+        });
+        render();
+      });
+      var searchTimer = null;
+      document.getElementById("search").addEventListener("input", function () {
+        var v = this.value.trim().toLowerCase();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () { state.q = v; render(); }, 120);
+      });
+      document.getElementById("sort").addEventListener("change", function () {
+        state.sort = this.value;
+        render();
+      });
+      var toastTimer = null;
+      function toast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+      }
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-copy]");
+        if (!b) return;
+        var text = b.getAttribute("data-copy");
+        function done() { toast("已复制：" + text); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else fallback();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (err) { toast("复制失败，请长按手动复制"); }
+          document.body.removeChild(ta);
+        }
+      });
+      document.getElementById("stat-total").textContent = DATA.length;
+      document.getElementById("stat-ok").textContent = DATA.filter(function (r) { return r.st === "reachable"; }).length;
+      buildChips();
+      render();
+    </script>
+  </body>
+</html>
