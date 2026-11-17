@@ -184,6 +184,18 @@
       .chip-status[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
       @media (prefers-color-scheme: dark) { .chip-status[aria-pressed="true"] { color: #171310; } }
       .result-line { margin: 14px 2px 0; font-size: 13.5px; color: var(--faint); }
+      .filter-toggle {
+        height: 48px; padding: 8px 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+        font-size: 15px; font-weight: 500; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px;
+        max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .filter-toggle .ft-sum { color: var(--accent); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+      .filter-toggle .ft-arrow { transition: transform .15s; flex: none; }
+      .toolbar.filters-open .filter-toggle .ft-arrow { transform: rotate(180deg); }
+      .toolbar:not(.filters-open) #filter-panel { display: none; }
 
       /* ---------- Sections & cards ---------- */
       section.cat { padding: 30px 0 6px; scroll-margin-top: 150px; }
@@ -294,7 +306,14 @@
         .sponsor-side { width: 100%; }
         .code-chip { justify-content: space-between; }
         .grid { grid-template-columns: 1fr; }
-        section.cat { scroll-margin-top: 190px; }
+        section.cat { scroll-margin-top: 150px; }
+        .toolbar { padding: 10px 0 8px; margin-top: 14px; }
+        .search-row { gap: 8px; }
+        .search-box { flex: 1 1 100%; }
+        .search-box input, .sort-select, .filter-toggle { height: 42px; }
+        .sort-select, .filter-toggle { flex: 1 1 0; min-width: 0; }
+        .result-line { margin-top: 8px; font-size: 12.5px; }
+        .toolbar.filters-open #filter-panel { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
       }
     </style>
   </head>
@@ -358,7 +377,11 @@
             <option value="checked">按最近检测</option>
             <option value="name">按名称</option>
           </select>
+          <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+            <span>筛选</span><span class="ft-sum" id="filter-sum"></span><span class="ft-arrow" aria-hidden="true">▾</span>
+          </button>
         </div>
+        <div id="filter-panel">
         <div class="chips" id="cat-chips" role="group" aria-label="按分类筛选"></div>
         <div class="chips" id="status-chips" role="group" aria-label="按状态筛选">
           <button class="chip chip-status" type="button" data-status="all" aria-pressed="true">全部状态</button>
@@ -366,6 +389,7 @@
           <button class="chip chip-status" type="button" data-status="restricted" aria-pressed="false">访问受限</button>
           <button class="chip chip-status" type="button" data-status="unreachable" aria-pressed="false">无法访问</button>
           <button class="chip chip-status" type="button" data-status="none" aria-pressed="false">未检测</button>
+        </div>
         </div>
         <p class="result-line" id="result-line" aria-live="polite"></p>
       </div>
@@ -548,6 +572,8 @@
             ch.setAttribute("aria-pressed", ch === b ? "true" : "false");
           });
           render();
+          updateFilterSum();
+          if (isMobile()) { setFilters(false); toCatalog(); }
         });
       }
       document.getElementById("status-chips").addEventListener("click", function (e) {
@@ -558,7 +584,32 @@
           ch.setAttribute("aria-pressed", ch === b ? "true" : "false");
         });
         render();
+        updateFilterSum();
+        if (isMobile()) { setFilters(false); toCatalog(); }
       });
+      var toolbarEl = document.querySelector(".toolbar");
+      var filterBtn = document.getElementById("filter-toggle");
+      var isMobile = function () { return window.matchMedia("(max-width: 640px)").matches; };
+      function setFilters(open) {
+        toolbarEl.classList.toggle("filters-open", open);
+        filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      function updateFilterSum() {
+        var parts = [];
+        var c = document.querySelector('#cat-chips [aria-pressed="true"]');
+        if (c && c.getAttribute("data-cat") !== "all") parts.push(c.firstChild.textContent);
+        var st = document.querySelector('#status-chips [aria-pressed="true"]');
+        if (st && st.getAttribute("data-status") !== "all") parts.push(st.textContent);
+        document.getElementById("filter-sum").textContent = parts.length ? "· " + parts.join(" · ") : "";
+      }
+      function toCatalog() {
+        var y = document.getElementById("catalog").getBoundingClientRect().top + window.pageYOffset - toolbarEl.offsetHeight - 6;
+        window.scrollTo(0, Math.max(0, y));
+      }
+      filterBtn.addEventListener("click", function () {
+        setFilters(!toolbarEl.classList.contains("filters-open"));
+      });
+      setFilters(!isMobile());
       var searchTimer = null;
       document.getElementById("search").addEventListener("input", function () {
         var v = this.value.trim().toLowerCase();
